@@ -1,4 +1,5 @@
 import { useState } from "react";
+import folderIcon from "@/assets/folder-icon.png";
 
 interface FolderAnimationProps {
   onOpen: () => void;
@@ -27,7 +28,7 @@ const FolderAnimation = ({ onOpen }: FolderAnimationProps) => {
         }`}
       >
         <img
-          src="https://www.macworld.com/wp-content/uploads/2023/12/folder-icon-macos.png?w=1024"
+          src={folderIcon}
           alt="folder"
           className="w-48 h-auto md:w-56 lg:w-64"
         />
