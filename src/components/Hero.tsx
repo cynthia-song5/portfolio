@@ -77,38 +77,37 @@ const Hero = () => {
       >
         <motion.a
           href="mailto:cynthiasong2006@gmail.com"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full 
-                     font-semibold transition-all duration-300 hover:shadow-apple-lg"
-          whileHover={{ scale: 1.05 }}
+          className="inline-flex items-center justify-center w-12 h-12 bg-primary text-primary-foreground rounded-full 
+                     transition-all duration-300 hover:shadow-apple-lg"
+          whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
+          aria-label="Email"
         >
-          <Mail size={20} />
-          email me
+          <Mail size={22} />
         </motion.a>
         <motion.a
           href="https://github.com/cynthia-song5"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-card text-foreground rounded-full 
-                     font-semibold border border-border transition-all duration-300 
-                     hover:shadow-apple-md"
-          whileHover={{ scale: 1.05 }}
+          className="inline-flex items-center justify-center w-12 h-12 bg-card text-foreground rounded-full 
+                     border border-border transition-all duration-300 hover:shadow-apple-md"
+          whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
+          aria-label="GitHub"
         >
-          <Github size={20} />
-          github
+          <Github size={22} />
         </motion.a>
         <motion.a
           href="https://www.linkedin.com/in/cynthia-song-/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full 
-                     font-semibold transition-all duration-300 hover:shadow-apple-lg"
-          whileHover={{ scale: 1.05 }}
+          className="inline-flex items-center justify-center w-12 h-12 bg-primary text-primary-foreground rounded-full 
+                     transition-all duration-300 hover:shadow-apple-lg"
+          whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
+          aria-label="LinkedIn"
         >
-          <Linkedin size={20} />
-          linkedin
+          <Linkedin size={22} />
         </motion.a>
       </motion.div>
     </section>
