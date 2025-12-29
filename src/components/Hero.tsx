@@ -59,15 +59,6 @@ const Hero = () => {
         ))}
       </div>
 
-      <motion.p 
-        className="text-xl md:text-2xl font-semibold mb-12 text-muted-foreground max-w-3xl mx-auto"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.6 }}
-      >
-        there's nothing i love doing more than coding, designing, and working on
-        solutions that improve the lives of others!
-      </motion.p>
 
       <motion.p 
         className="text-lg md:text-xl font-semibold mb-6 text-foreground"
