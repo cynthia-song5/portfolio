@@ -10,6 +10,7 @@ interface WorkExperience {
   story: string;
   achievements: string[];
   skills: string[];
+  logo?: string;
 }
 
 const workExperiences: WorkExperience[] = [
@@ -25,6 +26,7 @@ const workExperiences: WorkExperience[] = [
       "Defined optimal customer segments and recommended go-to-market strategy across multiple use cases",
     ],
     skills: ["Market Research", "Design Thinking", "Strategic Analysis", "AI/ML"],
+    logo: "https://media.licdn.com/dms/image/v2/D560BAQEyxRO4xBNlOw/company-logo_200_200/company-logo_200_200/0/1718996221421/onramp_osu_logo?e=2147483647&v=beta&t=6vLz4VlQ6K5yP4T5W5p6P8vPsj1CmM3",
   },
   {
     id: "physionet",
@@ -39,6 +41,7 @@ const workExperiences: WorkExperience[] = [
       "Achieved 18th place worldwide out of hundreds of international teams",
     ],
     skills: ["Python", "XGBoost", "Deep Learning", "Feature Engineering", "Medical Data Analysis"],
+    logo: "https://physionet.org/static/published-projects/challenge-2025/1.0.1/logo.png",
   },
   {
     id: "awareability",
@@ -53,6 +56,7 @@ const workExperiences: WorkExperience[] = [
       "Reduced analysis time from hours to minutes",
     ],
     skills: ["Python", "Geant4", "ROOT", "Plotly", "Data Visualization", "Automation"],
+    logo: "https://media.licdn.com/dms/image/v2/D560BAQHlqU9u9Nkr-w/company-logo_200_200/company-logo_200_200/0/1688577025220/awareability_technologies_logo?e=2147483647&v=beta&t=abc",
   },
   {
     id: "twocents",
@@ -67,6 +71,7 @@ const workExperiences: WorkExperience[] = [
       "Created revenue forecasting system with 85%+ accuracy for pilot markets",
     ],
     skills: ["Strategic Planning", "Financial Modeling", "Excel", "Partnership Development"],
+    logo: "https://www.twocents.io/opengraph-image.png?db26bcde0973fa3b",
   },
   {
     id: "klossy",
@@ -81,6 +86,7 @@ const workExperiences: WorkExperience[] = [
       "Led Culture-of-Tech sessions on accessibility, ethics, and inclusion",
     ],
     skills: ["HTML/CSS", "JavaScript", "Teaching", "Mentorship", "Curriculum Development"],
+    logo: "https://media.licdn.com/dms/image/v2/C4E0BAQEXJRCrIzGB_A/company-logo_200_200/company-logo_200_200/0/1676314797072/kodewithklossy_logo?e=2147483647&v=beta&t=DQAinu9tltfa7hPzva6t__t5Ayoa2bUK1VNA80I-5wg",
   },
   {
     id: "dlg",
@@ -95,6 +101,7 @@ const workExperiences: WorkExperience[] = [
       "Built SmartPong project that teaches ML concepts through interactive gameplay",
     ],
     skills: ["Research Leadership", "Technical Writing", "Curriculum Design", "AI/ML", "Team Management"],
+    logo: "https://media.licdn.com/dms/image/v2/D560BAQGfM-1r0YrAFA/company-logo_200_200/company-logo_200_200/0/1719850313441/discoverylab_global_logo?e=2147483647&v=beta&t=abc",
   },
 ];
 
@@ -144,11 +151,25 @@ const WorkSection = () => {
             transition={{ duration: 0.4, delay: index * 0.05 }}
             whileHover={{ y: -8 }}
           >
-            {/* Company & Period */}
+            {/* Logo & Company & Period */}
             <div className="flex justify-between items-start mb-4">
-              <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
-                {work.company}
-              </span>
+              <div className="flex items-center gap-3">
+                {work.logo && (
+                  <div className="w-10 h-10 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+                    <img 
+                      src={work.logo} 
+                      alt={`${work.company} logo`}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                )}
+                <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
+                  {work.company}
+                </span>
+              </div>
               <span className="text-xs text-muted-foreground">{work.period}</span>
             </div>
 

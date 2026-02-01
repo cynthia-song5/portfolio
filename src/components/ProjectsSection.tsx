@@ -59,15 +59,6 @@ const personalProjects: Project[] = [
     impact: "Enabled data-driven EV infrastructure decisions",
     skills: ["Data Analysis", "Geospatial Data", "Data Cleaning", "Python", "Data Visualization"],
   },
-  {
-    id: "awareability-iot",
-    title: "IoT Sensor Simulation & Data Visualization",
-    subtitle: "AwareAbility Technologies",
-    period: "2024",
-    description: "Developed IoT sensor simulation and data visualization tools to support accessibility technology research and development.",
-    impact: "Advanced accessibility technology research",
-    skills: ["IoT", "Data Visualization", "Simulation", "Python", "Sensor Data"],
-  },
 ];
 
 const ProjectsSection = () => {
