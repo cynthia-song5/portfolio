@@ -126,13 +126,10 @@ const WorkSection = () => {
 
   return (
     <section id="work" className="px-4 py-16 max-w-7xl mx-auto" ref={ref}>
-      <div className="text-center mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground tracking-tight">
-          work ᕕ( ᐛ )ᕗ
+      <div className="mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+          work
         </h2>
-        <p className="text-lg md:text-xl text-muted-foreground">
-          professional experiences & leadership
-        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
