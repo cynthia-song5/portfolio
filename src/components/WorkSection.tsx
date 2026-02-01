@@ -19,7 +19,7 @@ const workExperiences: WorkExperience[] = [
     company: "OnRamp",
     period: "Sep 2025 - Present",
     description: "Working with researchers from a Fortune 500 company to determine applications of their research",
-    story: "I joined OnRamp to bridge the gap between cutting-edge research and real-world applications. Working directly with Fortune 500 researchers, I help identify how their innovations can create value in the market.",
+    story: "I got to work with 2 researchers to identify and provide potential business applications to expand their research beyond their current intended applications.",
     achievements: [
       "Applied lean startup and design thinking to conduct strategic market validation for a confidential AI innovation",
       "Defined optimal customer segments and recommended go-to-market strategy across multiple use cases",
@@ -32,7 +32,7 @@ const workExperiences: WorkExperience[] = [
     company: "PhysioNet Challenge 2025",
     period: "May 2025 - Aug 2025",
     description: "Developed ML algorithms for Chagas disease detection from ECG data, ranking top 20 worldwide",
-    story: "When I discovered the PhysioNet Challenge, I saw an opportunity to apply my ML skills to real medical problems. Chagas disease affects millions in Latin America, often going undetected until it's too late. Could we catch it earlier using just an ECG?",
+    story: "Conducted AI research for the PhysioNet Challenge 2025, developing and evaluating machine learning models on large-scale physiological time-series datasets.",
     achievements: [
       "Improved baseline challenge score by 975% through feature engineering and model optimization",
       "Implemented hybrid feature selection combining statistical and ML-based approaches",
