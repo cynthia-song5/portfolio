@@ -60,7 +60,7 @@ const AboutMe = () => {
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              hi! i'm cynthia, an integrated business & engineering student majoring in computer science & engineering
+              hi! i'm cynthia, an integrated business & engineering honors student majoring in computer science & engineering
               at ohio state. i'm excited about building things that make people's lives easier, especially at the
               intersection of tech, design, and business.
             </motion.p>

@@ -234,7 +234,7 @@ const WorkSection = () => {
 
                 {/* Story */}
                 <div className="mb-6">
-                  <h3 className="text-lg font-semibold mb-2 text-foreground">My Story</h3>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">Background</h3>
                   <p className="text-muted-foreground leading-relaxed">{selectedWork.story}</p>
                 </div>
 
