@@ -84,11 +84,11 @@ const workExperiences: WorkExperience[] = [
   },
   {
     id: "dlg",
-    title: "Team Lead - AI Research",
+    title: "Research Intern",
     company: "Discovery Lab Global",
     period: "May 2024 - Aug 2024",
     description: "Led research team analyzing AI decision-making and developed educational curriculum",
-    story: "When ChatGPT exploded, everyone had opinions. But what does the research actually say? I led a team to find out—and then to make that knowledge accessible to everyone.",
+    story: "Wrote a technical paper to broke down fundamental AI methods and terminology for non-technical professionals, enabling them to contribute to discussions around AI.",
     achievements: [
       "Led 5-person interdisciplinary team to publish technical paper on AI decision-making",
       "Designed AI Fundamentals curriculum adopted by partner organizations",
