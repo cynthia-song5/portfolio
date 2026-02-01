@@ -98,13 +98,10 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="px-4 py-16 max-w-7xl mx-auto bg-muted/30" ref={ref}>
-      <div className="text-center mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground tracking-tight">
+      <div className="mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
           projects
         </h2>
-        <p className="text-lg md:text-xl text-muted-foreground">
-          passion projects & personal builds
-        </p>
       </div>
 
       <div className="space-y-4">
