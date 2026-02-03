@@ -91,7 +91,7 @@ const ProjectsSection = () => {
     <section id="projects" className="px-4 py-16 max-w-7xl mx-auto bg-muted/30" ref={ref}>
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-          🚀 projects
+          projects
         </h2>
       </div>
 
