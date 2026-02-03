@@ -135,7 +135,7 @@ const WorkSection = () => {
     <section id="work" className="px-4 py-16 max-w-7xl mx-auto" ref={ref}>
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-          💼 work
+          work
         </h2>
       </div>
 
