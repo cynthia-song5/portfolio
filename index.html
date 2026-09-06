@@ -5,9 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🌱</text></svg>" />
     <title>cynthia song</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
-      content="cynthia song — developer, ai enthusiast, and designer studying computer science at ohio state."
+      content="cynthia song — developer, learner, and designer studying computer science at ohio state."
     />
     <meta name="author" content="Cynthia Song" />
     <link rel="canonical" href="https://cynth1a.vercel.app/" />
@@ -17,7 +24,7 @@
     <meta property="og:title" content="cynthia song" />
     <meta
       property="og:description"
-      content="developer, ai enthusiast, and designer studying computer science at ohio state."
+      content="developer, learner, and designer studying computer science at ohio state."
     />
     <meta name="twitter:card" content="summary" />
 

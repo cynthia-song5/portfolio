@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 
 const NAV_OFFSET = 80;
@@ -35,6 +36,9 @@ const Nav = () => {
               </a>
             </li>
           ))}
+          <li className="flex items-center">
+            <ThemeToggle />
+          </li>
         </ul>
       </nav>
     </header>

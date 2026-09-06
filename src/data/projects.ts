@@ -49,8 +49,7 @@ export const projects: Project[] = [
   },
   {
     id: "pathotrace",
-    image: "/projects/pathotrace.png",
-    imageFit: "contain",
+    image: "/projects/pathotrace.jpg",
     title: "PathoTrace",
     subtitle: "Real-time pathogen risk scores from a phone camera",
     tags: ["ai/ml", "develop"],
@@ -243,5 +242,33 @@ export const projects: Project[] = [
       "Most of data analysis is data cleaning. The visualizations were the easy part once every row meant what it claimed to.",
     skills: ["Python", "Pandas", "Geospatial Data", "Data Cleaning", "Data Visualization"],
     category: ["research"],
+  },
+  {
+    id: "the-vision",
+    title: "The Vision",
+    subtitle: "AI fashion discovery: upload a fit, find the look",
+    tags: ["ai/ml", "develop"],
+    image: "/projects/the-vision.png",
+    date: "mar 2026",
+    description:
+      "Fashion discovery app where you upload an outfit, get item-level analysis from GPT-4o, find similar looks, and browse a feed and communities. A new channel for organic, user-generated style.",
+    story:
+      "Most outfit inspiration online is an ad in disguise. I wanted a place where real people share what they actually wore, and where the app can tell you what's in the photo and where to find something like it.",
+    problem:
+      "Finding a specific piece from a photo means guessing at brands and scrolling through search results. Feeds are optimized for influencers, not for the person who just wants to know what that jacket is.",
+    solution:
+      "A Next.js 15 app with a Three.js starfield landing. Uploading a photo hits a GPT-4o vision route that returns structured items (type, brand, colors, vibe, size) validated with Zod, then a find route scores curated matches. A feed and community pages round out the discovery loop.",
+    achievements: [
+      "Built structured outfit analysis with GPT-4o via the Vercel AI SDK and Zod-validated output",
+      "Shipped four flows: share, find, feed, and communities, on the Next.js App Router",
+      "Designed the starfield landing in Three.js and a clean DM Sans interface",
+    ],
+    impact:
+      "A working prototype of a UGC-first fashion platform, from upload to matched looks in one flow.",
+    learnings:
+      "Structured output turned a flaky vision demo into something you can build product on. Getting the model to return a schema, not prose, was the unlock.",
+    skills: ["Next.js", "TypeScript", "GPT-4o", "Vercel AI SDK", "Zod", "Three.js", "Tailwind"],
+    category: ["ai", "develop"],
+    links: [{ label: "github", url: "https://github.com/cynthia-song5/the_vision" }],
   },
 ];
