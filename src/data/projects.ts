@@ -191,6 +191,7 @@ export const projects: Project[] = [
   },
   {
     id: "loop",
+    image: "/projects/loop.png",
     title: "Loop",
     subtitle: "A lending platform for borrowing from your neighbors",
     tags: ["develop", "design"],
@@ -218,6 +219,7 @@ export const projects: Project[] = [
   },
   {
     id: "ev-charging",
+    image: "/projects/ev-charging.png",
     title: "EV Charging Station Data Analysis",
     subtitle: "Cleaning and mapping EV infrastructure data",
     tags: ["research", "data"],
