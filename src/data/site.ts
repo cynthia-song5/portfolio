@@ -1,6 +1,6 @@
 export const site = {
   name: "cynthia song",
-  roles: ["developer", "ai enthusiast", "designer"],
+  roles: ["developer", "learner", "designer"],
   tagline:
     "i build software at the intersection of ai, product, and people. i've always loved tech for its impact at scale, so reach out if you're building something with a cool mission and/or have a passionate team!",
   currently: {

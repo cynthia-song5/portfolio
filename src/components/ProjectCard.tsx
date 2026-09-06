@@ -55,15 +55,15 @@ const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
           {project.title}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">{project.subtitle}</p>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <ul aria-label="tags" className="flex gap-1.5">
+        <div className="mt-4 flex items-end justify-between gap-3">
+          <ul aria-label="tags" className="flex flex-wrap gap-1.5">
             {project.tags.slice(0, 2).map((tag) => (
               <li key={tag} className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
                 {tag}
               </li>
             ))}
           </ul>
-          <span className="text-xs text-muted-foreground">{project.date}</span>
+          <span className="ml-auto shrink-0 whitespace-nowrap text-xs text-muted-foreground">{project.date}</span>
         </div>
       </div>
     </motion.article>

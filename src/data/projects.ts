@@ -54,7 +54,7 @@ export const projects: Project[] = [
     title: "PathoTrace",
     subtitle: "Real-time pathogen risk scores from a phone camera",
     tags: ["ai/ml", "develop"],
-    date: "oct 2025 – present",
+    date: "2025 – present",
     description:
       "Mobile app and computer vision pipeline that quantify surface contamination and return a risk score in under two seconds. Won 1st of 100+ teams at Best of Student Startups and secured $80K in accelerator funding.",
     story:
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     title: "Business Builders Website",
     subtitle: "Full-stack rebuild and UI/UX design for OSU's entrepreneurship club",
     tags: ["develop", "design"],
-    date: "fall 2025",
+    date: "2025 – 2026",
     description:
       "Redesigned and rebuilt the club site end to end, from Figma wireframes to a React front end with a Node.js and Supabase back end, containerized with Docker.",
     story:
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     title: "Loop",
     subtitle: "A lending platform for borrowing from your neighbors",
     tags: ["develop", "design"],
-    date: "fall 2025",
+    date: "nov 2025",
     description:
       "Community lending app where neighbors list what they own, borrow what they need, and build trust through a credit and rating system. I built the front end in React with Firebase for auth and real-time data.",
     story:
@@ -223,7 +223,7 @@ export const projects: Project[] = [
     title: "EV Charging Station Data Analysis",
     subtitle: "Cleaning and mapping EV infrastructure data",
     tags: ["research", "data"],
-    date: "2024",
+    date: "mar 2024",
     description:
       "Geospatial analysis of large EV charging datasets, cleaning station, charger-level, and network fields and visualizing where infrastructure is and isn't.",
     story:
