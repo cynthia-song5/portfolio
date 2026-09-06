@@ -14,284 +14,179 @@ export interface Project {
   skills: string[];
   category: string[];
   image?: string;
+  imageFit?: "cover" | "contain"; // contain = logo/icon on a tinted tile
   links?: { label: string; url: string }[];
 }
 
 export const projects: Project[] = [
   {
-    id: "distress-detection",
-    title: "AI-Powered Universal Distress Signal Detection",
-    subtitle: "Emergency response system using computer vision & facial recognition",
+    id: "agentic-styling",
+    image: "/projects/agentic-styling.jpg",
+    title: "Agentic AI Styling Engine",
+    subtitle: "One prompt in, a shoppable outfit out in under 10 seconds",
     tags: ["ai/ml", "develop"],
-    date: "march 2024",
+    date: "apr 2026",
     description:
-      "Built a real-time AI system that detects universal distress hand gestures and facial emotions to automatically call emergency services.",
+      "A GPT-4o agent pipeline that collapses a six-app shopping workflow into a single prompt. Built at Phia's invite-only hackathon as 1 of 32 selected from 1,300+ applicants.",
     story:
-      "This project started when I learned about the universal distress hand signal—a gesture created during the pandemic to silently signal for help. I wondered: what if technology could recognize this signal and automatically call for help? What if we could save lives when someone can't speak?",
+      "Putting together an outfit online means bouncing between search, social, reviews, try-on, and checkout across half a dozen apps. I wanted to see how far an agent could go if you gave it the whole loop and just asked for a look.",
+    problem:
+      "Each step of the shopping workflow lives in a different tool, and stitching them together by hand is slow. A naive agent that calls every tool in sequence and asks the LLM to synthesize the result is slow and expensive too.",
+    solution:
+      "I built a GPT-4o pipeline in LangGraph that fans out product search, social scraping, and image analysis in parallel, then replaced LLM synthesis with deterministic ranking so the final step is fast and predictable.",
+    achievements: [
+      "Parallelized 5 of 7 tool calls with dependency-aware dispatch using asyncio.gather",
+      "Cut token cost by 35% and pipeline latency by swapping LLM synthesis for deterministic ranking",
+      "Integrated 7 APIs covering virtual try-on, OAuth, Supabase, and LLM observability in a Next.js + FastAPI + LangGraph stack",
+    ],
+    impact:
+      "A full outfit, with real products you can buy, comes back from one sentence in under 10 seconds.",
+    learnings:
+      "Agents get fast when you stop asking the model to do things a sort function can do. Mapping the dependency graph between tool calls mattered more than any prompt tweak.",
+    skills: ["Python", "LangGraph", "GPT-4o", "FastAPI", "Next.js", "Supabase", "asyncio", "Langfuse"],
+    category: ["ai", "develop"],
+    links: [{ label: "github", url: "https://github.com/cynthia-song5/phia-hack" }],
+  },
+  {
+    id: "pathotrace",
+    image: "/projects/pathotrace.png",
+    imageFit: "contain",
+    title: "PathoTrace",
+    subtitle: "Real-time pathogen risk scores from a phone camera",
+    tags: ["ai/ml", "develop"],
+    date: "oct 2025 – present",
+    description:
+      "Mobile app and computer vision pipeline that quantify surface contamination and return a risk score in under two seconds. Won 1st of 100+ teams at Best of Student Startups and secured $80K in accelerator funding.",
+    story:
+      "PathoTrace started as a question from scientists: could a regular phone tell you how contaminated a surface is? I joined as founding engineer to find out, and to turn the answer into something people would actually use.",
+    problem:
+      "Checking for contamination usually means lab equipment and waiting. The people who need the answer fastest, in kitchens, clinics, and labs, have a phone in their pocket and not much else.",
+    solution:
+      "A React Native app talks to a FastAPI backend running a Python/OpenCV pipeline. Adaptive white balance and CLAHE normalize lighting across phones and rooms before the model scores the image, so results stay consistent in the real world.",
+    achievements: [
+      "Shipped a React Native + TypeScript + FastAPI app that returns risk scores with <2s latency",
+      "Built the OpenCV contamination-quantification pipeline with adaptive white balance and CLAHE",
+      "Translated 200+ user interviews into product requirements and system design decisions",
+      "Worked cross-functionally with scientists, engineers, and VCs on the product roadmap",
+    ],
+    impact:
+      "1st place out of 100+ teams at Best of Student Startups and the President's Buckeye Accelerator, plus $80K in funding to keep building.",
+    learnings:
+      "Image quality in the wild is the whole problem. Most of the engineering that mattered happened before the model ever saw a pixel.",
+    skills: ["React Native", "TypeScript", "FastAPI", "Python", "OpenCV", "Computer Vision", "Product"],
+    category: ["ai", "develop", "leadership"],
+    links: [{ label: "pathotrace.com", url: "https://pathotrace.com" }],
+  },
+  {
+    id: "distress-detection",
+    image: "/projects/distress-detection.jpg",
+    title: "AI-Powered Universal Distress Signal Detection",
+    subtitle: "Emergency response from a hand gesture and a facial expression",
+    tags: ["ai/ml", "develop"],
+    date: "feb 2025",
+    description:
+      "Real-time YOLOv8 + PyTorch system that recognizes the universal distress hand signal, confirms it with facial expression, and triggers an emergency alert through Twilio. Won 1st place at HackAI 2025.",
+    story:
+      "This project started when I learned about the universal distress hand signal, a gesture created during the pandemic to silently signal for help. I wondered: what if technology could recognize this signal and automatically call for help when someone can't speak?",
     problem:
       "Victims of domestic violence, kidnapping, or other dangerous situations often can't verbally call for help. The universal distress signal exists, but it relies on someone seeing and recognizing it. What if no one's watching?",
     solution:
-      "I built an AI system that watches. Using YOLOv8 for real-time gesture detection and facial emotion recognition to confirm distress, the system can automatically contact emergency services through Twilio when it detects someone signaling for help.",
+      "I built an AI system that watches. A YOLOv8 pipeline detects the gesture in real time, facial expression recognition confirms distress to cut false positives, and Twilio sends the alert automatically.",
     achievements: [
-      "Trained YOLOv8 on personally labeled distress gesture data, achieving reliable real-time detection",
-      "Integrated facial emotion recognition to reduce false positives by confirming fear/distress",
-      "Built automatic 911 connection using Twilio API for immediate emergency response",
-      "Created a full pipeline from detection to alert in under 3 seconds",
+      "Reached 92% real-time accuracy on gesture and facial expression recognition",
+      "Optimized GPU inference with mixed-precision training and advanced data augmentation across diverse scenarios",
+      "Automated emergency notifications through the Twilio API in under 3 seconds",
     ],
     impact:
-      "This could be deployed in smart home devices, security cameras, or even phone apps—always watching, ready to call for help when someone can't.",
+      "1st place at HackAI 2025. The same pipeline could run on smart home devices, security cameras, or a phone, always ready to call for help when someone can't.",
     learnings:
-      "This project taught me that the most impactful technology solves problems people didn't even know could be solved. It also deepened my understanding of computer vision, real-time ML inference, and the importance of reducing false positives in critical systems.",
-    skills: [
-      "Python",
-      "YOLOv8",
-      "Computer Vision",
-      "Machine Learning",
-      "Twilio API",
-      "Roboflow",
-      "TensorFlow",
-    ],
+      "In a system that calls for help, false positives are as dangerous as misses. Confirming with a second signal taught me to design for the failure modes, not just the demo.",
+    skills: ["Python", "YOLOv8", "PyTorch", "Computer Vision", "Twilio API"],
     category: ["ai", "develop"],
-    image: "https://moody-challenge.physionet.org/assets/img/ecg-ml.gif",
+    links: [{ label: "github", url: "https://github.com/samiyasalman/HackAI2025" }],
   },
   {
-    id: "biomedical-research",
-    title: "PhysioNet Challenge 2025",
-    subtitle: "AI Research Intern",
-    tags: ["research", "ai/ml"],
-    date: "may 2025 - aug 2025",
+    id: "business-builders",
+    image: "/projects/business-builders.jpg",
+    title: "Business Builders Website",
+    subtitle: "Full-stack rebuild and UI/UX design for OSU's entrepreneurship club",
+    tags: ["develop", "design"],
+    date: "fall 2025",
     description:
-      "Developed cutting-edge ML algorithms for medical diagnosis, achieving top 20 worldwide ranking.",
+      "Redesigned and rebuilt the club site end to end, from Figma wireframes to a React front end with a Node.js and Supabase back end, containerized with Docker.",
     story:
-      "When I discovered the PhysioNet Challenge, I saw an opportunity to apply my ML skills to real medical problems. Chagas disease affects millions in Latin America, often going undetected until it's too late. Could we catch it earlier using just an ECG?",
+      "Business Builders is where a lot of OSU students first try building something. The website was the front door, and it wasn't doing the club justice. I took on the redesign to make the site match the energy of the people in the room.",
     problem:
-      "Chagas disease causes silent heart damage for decades before symptoms appear. By then, treatment options are limited. Early detection from routine ECGs could save countless lives—but humans can't reliably spot the subtle patterns.",
+      "The old site made it hard for prospective members to understand what the club did or how to join, and the code was difficult to deploy consistently between environments.",
     solution:
-      "I developed an XGBoost model with hybrid feature selection that analyzes 12-lead ECG data. The model looks for patterns invisible to the human eye, flagging potential Chagas disease for further testing.",
+      "I wireframed a new information architecture in Figma, built the responsive front end in React, moved data and auth onto Node.js and Supabase, and containerized everything with Docker so development and production matched.",
     achievements: [
-      "Improved baseline challenge score by 975% through feature engineering and model optimization",
-      "Implemented hybrid feature selection combining statistical and ML-based approaches",
-      "Developed robust preprocessing pipeline for noisy real-world ECG data",
-      "Achieved 18th place worldwide out of hundreds of international teams",
+      "Produced Figma wireframes and implemented them as responsive React pages",
+      "Built back-end functionality on Node.js and Supabase",
+      "Containerized the app with Docker for consistent deployment across environments",
     ],
     impact:
-      "This research contributes to a future where routine checkups could catch diseases decades earlier, transforming how we think about preventive medicine.",
+      "Recruitment interest grew from roughly 100 students to 250+ after the redesign.",
     learnings:
-      "Working with medical data taught me the weight of responsibility in healthcare AI. Every percentage point of accuracy represents real patients. I also learned the art of feature engineering—sometimes understanding the domain matters more than the fanciest algorithm.",
-    skills: [
-      "Python",
-      "XGBoost",
-      "Deep Learning",
-      "Feature Engineering",
-      "Medical Data Analysis",
-      "Scikit-learn",
-    ],
-    category: ["research", "ai"],
-    image: "https://moody-challenge.physionet.org/assets/img/ecg-ml.gif",
-  },
-  {
-    id: "awareability",
-    title: "AwareAbility Technologies",
-    subtitle: "Software Development Intern",
-    tags: ["develop", "research"],
-    date: "may 2025 - aug 2025",
-    description:
-      "Modernized complex scientific simulation workflows and created interactive visualizations.",
-    story:
-      "At AwareAbility, I worked with legacy Geant4/ROOT workflows that were slowing down analysis. I focused on modernizing pipelines so scientists could spend less time on setup and more on interpreting results.",
-    problem:
-      "Simulation workflows were slow and fragmented. Researchers spent hours converting outputs manually before they could analyze anything.",
-    solution:
-      "I rewrote the pipelines in Python, automated the data processing, and built interactive Plotly visualizations to make results more accessible and interpretable.",
-    achievements: [
-      "Converted Geant4/ROOT workflows into Python scripts with automated processing",
-      "Developed reusable plotting functions and visualizations for technical & non-technical stakeholders to understand",
-      "Reduced analysis time from hours to minutes",
-      "Built a framework for simulation parameter optimization",
-    ],
-    impact:
-      "The updates allowed researchers to analyze data faster and communicate findings more effectively to partners and investors.",
-    learnings:
-      "I gained experience with scientific computing, automation, and the challenge of translating complex workflows into maintainable code.",
-    skills: [
-      "Python",
-      "Geant4",
-      "ROOT",
-      "Plotly",
-      "Data Visualization",
-      "Automation",
-    ],
-    category: ["develop", "research"],
-  },
-  {
-    id: "twocents",
-    title: "Twocents",
-    subtitle: "Business Development Lead",
-    tags: ["leadership", "develop"],
-    date: "Jan 2025 - present",
-    description:
-      "Building a private feedback platform connecting students and businesses with actionable insights.",
-    story:
-      "Twocents was designed to improve the feedback loop between customers and businesses while keeping negative feedback private. I led the development and product strategy.",
-    problem:
-      "Businesses struggle to get honest, actionable feedback from customers without risking reputational harm, while customers want a safe way to share insights.",
-    solution:
-      "I built comprehensive financial models that turned uncertainty into actionable strategy. Cost-benefit analyses for each potential market, revenue forecasting that accounted for seasonality, and partnership frameworks that could scale.",
-    achievements: [
-      "Designed launch strategy for 20 universities across different regions",
-      "Built financial and cost-benefit analysis models adopted company-wide",
-      "Established partnerships with student organizations and local businesses",
-      "Created revenue forecasting system with 85%+ accuracy for pilot markets",
-    ],
-    impact:
-      "My work helps guide Twocents’ expansion, ensuring strategic growth backed by data and sustainable partnerships.",
-    learnings:
-      "I learned how to translate data into actionable business strategy and the importance of balancing speed with structured planning in a startup environment.",
-    skills: [
-      "Strategic Planning",
-      "Financial Modeling",
-      "Excel",
-      "Partnership Development",
-      "Project Management",
-    ],
-    category: ["leadership"],
-    image: "https://www.twocents.io/opengraph-image.png?db26bcde0973fa3b",
-  },
-  {
-    id: "klossy",
-    title: "Kode With Klossy",
-    subtitle: "Instructor Assistant",
-    tags: ["leadership", "develop"],
-    date: "march 2025 - aug 2025",
-    description:
-      "Teaching web development and fostering inclusive tech culture for underrepresented communities.",
-    story:
-      "I remember being one of few girls in my computer science classes and felt like I didn't belong. Kode With Klossy gave me a community, showed me how creativity can intersect with problem-solving, and gave me the opportunity to give back to the community through mentorship.",
-    problem:
-      "Tech has a diversity problem, and it starts early. Young people from underrepresented groups often lack role models, resources, and communities that make them feel welcome in technology.",
-    solution:
-      "More than just teaching code, I focused on building confidence. I made sure to meet students where they were at and push them, but not overwhelm them. I wanted each student to feel like they were a part of the larger community through interactive activities, personalized teaching, and open discussions.",
-    achievements: [
-      "Taught 60+ students HTML, CSS, JavaScript, and React fundamentals",
-      "Developed adaptive curriculum materials for different learning styles",
-      "Led Culture-of-Tech sessions on accessibility, ethics, and inclusion",
-      "Mentored students through complete project builds from idea to deployment",
-    ],
-    impact:
-      "Students gained confidence and developed websites they were proud of with only a week! They gained experience working with teams, and some even decided to change their majors to computer science after realizing it isn't so intimidating after all :).",
-    learnings:
-      "Teaching taught me to code. When you have to explain something to a beginner, you realize what you truly understand versus what you just memorized. I also learned how to adapt my teaching to challenge students of different skill levels without overwhelming them.",
-    skills: [
-      "HTML/CSS",
-      "JavaScript",
-      "Teaching",
-      "Mentorship",
-      "Curriculum Development",
-      "Diversity & Inclusion",
-    ],
-    category: ["leadership", "develop"],
-    image: "https://media.licdn.com/dms/image/v2/C4E0BAQEXJRCrIzGB_A/company-logo_200_200/company-logo_200_200/0/1676314797072/kodewithklossy_logo?e=2147483647&v=beta&t=DQAinu9tltfa7hPzva6t__t5Ayoa2bUK1VNA80I-5wg",
+      "Design and engineering are the same job on a small team. The wireframes were the spec, and shipping them faithfully is what moved the numbers.",
+    skills: ["React", "Node.js", "Supabase", "Figma", "Docker", "UI/UX Design"],
+    category: ["develop"],
+    links: [{ label: "joinbuilders.org", url: "https://www.joinbuilders.org/" }],
   },
   {
     id: "elevate",
-    title: "Elevate Website",
-    subtitle: "Full-stack platform connecting students with opportunities",
+    image: "/projects/elevate.png",
+    title: "Elevate",
+    subtitle: "Matching students and parents with extracurricular opportunities",
     tags: ["develop"],
-    date: "2024",
+    date: "mar 2025",
     description:
-      "Built a responsive web platform that earned investor recognition and scholarship funding.",
+      "Responsive web platform built from concept to launch with TypeScript, Node.js, and Postgres. Won Best Overall at the First Year IBE Pitch Competition and a $5,000 investor scholarship.",
     story:
-      "As a high schooler, I spent hours every week searching for opportunities—research programs, competitions, internships. Information was scattered across dozens of websites. I thought: why isn't there one place for all of this?",
+      "As a high schooler, I spent hours every week searching for opportunities: research programs, competitions, internships. Information was scattered across dozens of websites. I thought: why isn't there one place for all of this?",
     problem:
-      "Students, especially first-generation ones, often miss life-changing opportunities simply because they don't know they exist. Parents want to help but don't know where to look. The information asymmetry creates unfair advantages.",
+      "Students, especially first-generation ones, often miss life-changing opportunities simply because they don't know they exist. Parents want to help but don't know where to look.",
     solution:
-      "I built Elevate, a platform that aggregates opportunities and matches them to student profiles. Dual interfaces serve both students seeking opportunities and organizations wanting to reach diverse talent pools.",
+      "I built Elevate to connect parents and students with relevant extracurricular businesses. Google OAuth handles sign-in, and REST APIs support role-based access and search across a Postgres backend.",
     achievements: [
-      "Designed and built full-stack platform with responsive UI",
-      "Created dual-interface system for students and opportunity providers",
-      "Implemented smart matching algorithm based on interests and eligibility",
-      "Pitched to investor panel and won scholarship funding",
+      "Developed the platform from Figma wireframes to launch with TypeScript, Node.js, and Postgres",
+      "Integrated Google OAuth and designed REST APIs for role-based access and search",
+      "Pitched to an investor panel and secured a $5,000 scholarship",
     ],
     impact:
-      "Elevate democratizes access to opportunities. Students from any background can discover programs that could change their trajectory—without needing insider knowledge.",
+      "Best Overall at the First Year IBE Pitch Competition, and a platform that makes opportunities discoverable without insider knowledge.",
     learnings:
       "Building for users taught me that my assumptions are usually wrong. The features I thought were important weren't; the ones I almost cut turned out to be essential. Talk to your users. Then talk to them again.",
-    skills: [
-      "Full-Stack Development",
-      "UI/UX Design",
-      "Responsive Design",
-      "User Experience",
-      "Product Development",
-      "User Interviews",
-    ],
+    skills: ["TypeScript", "Node.js", "PostgreSQL", "Google OAuth", "REST APIs", "Figma"],
     category: ["develop"],
+    links: [{ label: "github", url: "https://github.com/DanielChaeS/ELEVATE_WEBSITE" }],
   },
   {
-    id: "discovery-lab",
-    title: "Discovery Lab - Global (DLG)",
-    subtitle: "AI Research Intern",
-    tags: ["leadership", "research", "ai/ml"],
-    date: "may 2024 - august 2024",
+    id: "nursing-home-exercise",
+    image: "/projects/nursing-home-exercise.png",
+    title: "Nursing Home Exercise App",
+    subtitle: "Accessibility-first Android app for elderly patients",
+    tags: ["develop", "mobile"],
+    date: "mar 2025",
     description:
-      "Led research team analyzing AI decision-making and developed educational curriculum.",
+      "Kotlin Android app with guided low-impact exercise routines, large-text high-contrast UI, and caregiver progress views, designed for users with limited mobility or cognitive decline.",
     story:
-      "When ChatGPT exploded, everyone had opinions. But what does the research actually say? I led a team to find out—and then to make that knowledge accessible to everyone.",
+      "I wanted to build something for people who are usually an afterthought in app design. Nursing home residents rarely get software made for them, so I made the accessibility constraints the starting point instead of a checklist at the end.",
     problem:
-      "AI is transforming decision-making everywhere, but most people don't understand how it works or what its limitations are. Misinformation spreads faster than education, creating unrealistic expectations and real harms.",
+      "Most fitness apps assume sharp eyesight, steady hands, and the ability to read instructions quickly. None of that holds for many elderly patients, so the apps simply don't get used.",
     solution:
-      "Our team conducted rigorous research on ChatGPT's decision-making patterns, biases, and failure modes. Then we translated that research into an accessible curriculum—including a hands-on SmartPong game that teaches AI concepts through play.",
+      "Large-text, high-contrast screens with simplified navigation, TalkBack support, adjustable font scaling, and oversized tap targets. Audio and visual cues guide each exercise so reading isn't required. Room and MVVM with LiveData track history and power caregiver summaries.",
     achievements: [
-      "Led 5-person interdisciplinary team to publish technical paper on AI decision-making",
-      "Identified key patterns in ChatGPT's reasoning strengths and limitations",
-      "Designed AI Fundamentals curriculum adopted by partner organizations",
-      "Built SmartPong project that teaches ML concepts through interactive gameplay",
+      "Followed WCAG and the Android Accessibility API: TalkBack, font scaling, and tap targets sized for reduced motor precision",
+      "Tracked exercise history in a Room database with caregiver-facing summaries built on MVVM and LiveData",
+      "Added audio and animation cues via MediaPlayer so routines work without reading",
     ],
     impact:
-      "Research without communication is incomplete. Our work helps people make informed decisions about when to trust AI—and when not to.",
+      "An exercise routine a resident can start and finish on their own, and a summary a caregiver can read at a glance.",
     learnings:
-      "Leading a research team taught me that the best insights come from diverse perspectives. Engineers, designers, and domain experts see different facets of the same problem. My job as a leader was to synthesize, not to have all the answers.",
-    skills: [
-      "Research Leadership",
-      "Technical Writing",
-      "Curriculum Design",
-      "AI/ML",
-      "Team Management",
-      "Educational Development",
-    ],
-    category: ["leadership", "research", "ai"],
+      "Accessibility isn't a feature you add. Starting from the hardest user made every other design decision simpler.",
+    skills: ["Kotlin", "Android", "Room", "MVVM", "Accessibility", "WCAG"],
+    category: ["develop"],
+    links: [{ label: "github", url: "https://github.com/cynthia-song5/me50" }],
   },
-  {
-  id: "loop",
-  title: "Loop",
-  subtitle: "Community lending platform - frontend development",
-  tags: ["develop", "ai/ml"],
-  date: "Sep 2025 - present",
-  description:
-    "Developed a platform connecting neighbors to borrow and lend items, with real-time matching and a credit-based reward system.",
-  story:
-    "Loop is designed to make local lending and borrowing easy and secure. I contributed mainly on the frontend, building user interfaces and integrating features like real-time notifications and inventory management.",
-  problem:
-    "Many communities lack simple ways to share resources locally. Users need a platform that handles requests, matches lenders and borrowers, and tracks transactions securely.",
-  solution:
-    "I implemented the frontend in React, integrated Firebase for authentication, database, and real-time updates, and built responsive pages for browsing items, managing loans, and handling notifications.",
-  achievements: [
-    "Built responsive UI using React and Material-UI components",
-    "Integrated Firebase for authentication, database, and real-time updates",
-    "Implemented credit system, loan tracking, and rating workflows",
-    "Worked on location-based search and secure meetup verification",
-  ],
-  impact:
-    "Loop allows community members to share resources efficiently, track loans, and build trust through a credit and rating system.",
-  learnings:
-    "I gained experience with React, Firebase, real-time data synchronization, and designing interfaces for complex workflows while keeping them intuitive for users.",
-  skills: [
-    "React",
-    "Material-UI",
-    "Firebase",
-    "Frontend Development",
-    "Real-time Data",
-    "UI/UX Design",
-  ],
-  category: ["develop", "ai"],
-},
 ];

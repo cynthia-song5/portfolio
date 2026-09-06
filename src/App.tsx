@@ -1,29 +1,33 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { useState } from "react";
+import { MotionConfig } from "framer-motion";
+import FolderSplash from "@/components/FolderSplash";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Experience from "@/components/Experience";
+import Work from "@/components/Work";
 
-const queryClient = new QueryClient();
+const App = () => {
+  const [opened, setOpened] = useState(false);
 
-const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter basename={basename}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+  return (
+    <MotionConfig reducedMotion="user">
+      {!opened && <FolderSplash onOpen={() => setOpened(true)} />}
+      {opened && (
+        <div id="top" className="animate-fade-in">
+          <Nav />
+          <main className="pt-16">
+            <Hero />
+            <About />
+            <Experience />
+            <Work />
+          </main>
+          <Footer />
+        </div>
+      )}
+    </MotionConfig>
+  );
+};
 
 export default App;

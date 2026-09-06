@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# local notes, specs, and plans (only README.md is tracked)
+*.md
+!README.md
