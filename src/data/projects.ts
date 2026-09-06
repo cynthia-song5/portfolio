@@ -219,7 +219,7 @@ export const projects: Project[] = [
   },
   {
     id: "ev-charging",
-    image: "/projects/ev-charging.png",
+    image: "/projects/ev-charging.jpg",
     title: "EV Charging Station Data Analysis",
     subtitle: "Cleaning and mapping EV infrastructure data",
     tags: ["research", "data"],
