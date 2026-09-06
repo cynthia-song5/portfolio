@@ -10,7 +10,9 @@ describe("Hero", () => {
     for (const role of site.roles) {
       expect(screen.getByText(role)).toBeInTheDocument();
     }
-    expect(screen.getByText(site.tagline)).toBeInTheDocument();
+    for (const line of site.tagline) {
+      expect(screen.getByText(line)).toBeInTheDocument();
+    }
     expect(screen.getByRole("link", { name: site.currently.text })).toHaveAttribute("href", site.currently.link);
     expect(screen.getByRole("link", { name: "email" })).toHaveAttribute("href", `mailto:${site.email}`);
     expect(screen.getByRole("link", { name: "github" })).toHaveAttribute("href", site.github);

@@ -30,8 +30,12 @@ const Hero = () => (
       ))}
     </motion.ul>
 
-    <motion.p {...fadeUp(0.2)} className="mx-auto mt-8 max-w-md text-lg leading-relaxed text-foreground">
-      {site.tagline}
+    <motion.p {...fadeUp(0.2)} className="mx-auto mt-8 max-w-2xl space-y-2 text-lg leading-relaxed text-foreground">
+      {site.tagline.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      ))}
     </motion.p>
 
     <motion.p {...fadeUp(0.3)} className="mt-4 text-base text-muted-foreground">

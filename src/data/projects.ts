@@ -23,7 +23,7 @@ export const projects: Project[] = [
     id: "agentic-styling",
     image: "/projects/agentic-styling.jpg",
     title: "Agentic AI Styling Engine",
-    subtitle: "One prompt in, a shoppable outfit out in under 10 seconds",
+    subtitle: "One prompt in, a shoppable outfit out in seconds",
     tags: ["ai/ml", "develop"],
     date: "apr 2026",
     description:
@@ -80,8 +80,8 @@ export const projects: Project[] = [
   {
     id: "distress-detection",
     image: "/projects/distress-detection.jpg",
-    title: "AI-Powered Universal Distress Signal Detection",
-    subtitle: "Emergency response from a hand gesture and a facial expression",
+    title: "Universal Distress Signal Detection",
+    subtitle: "Emergency alerts from a hand gesture and expression",
     tags: ["ai/ml", "develop"],
     date: "feb 2025",
     description:
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     id: "business-builders",
     image: "/projects/business-builders.jpg",
     title: "Business Builders Website",
-    subtitle: "Full-stack rebuild and UI/UX design for OSU's entrepreneurship club",
+    subtitle: "Full-stack rebuild for OSU's entrepreneurship club",
     tags: ["develop", "design"],
     date: "2025 – 2026",
     description:
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     id: "elevate",
     image: "/projects/elevate.png",
     title: "Elevate",
-    subtitle: "Matching students and parents with extracurricular opportunities",
+    subtitle: "Matching students with extracurricular opportunities",
     tags: ["develop"],
     date: "mar 2025",
     description:
