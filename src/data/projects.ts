@@ -189,4 +189,57 @@ export const projects: Project[] = [
     category: ["develop"],
     links: [{ label: "github", url: "https://github.com/cynthia-song5/me50" }],
   },
+  {
+    id: "loop",
+    title: "Loop",
+    subtitle: "A lending platform for borrowing from your neighbors",
+    tags: ["develop", "design"],
+    date: "fall 2025",
+    description:
+      "Community lending app where neighbors list what they own, borrow what they need, and build trust through a credit and rating system. I built the front end in React with Firebase for auth and real-time data.",
+    story:
+      "Everyone on a street owns a ladder, and nobody needs one more than twice a year. Loop started from that observation: most of what we buy sits idle, and the people who could use it live next door.",
+    problem:
+      "There's no easy, trusted way to lend things locally. Group chats don't scale, nobody tracks who has what, and there's no reason to return things on time.",
+    solution:
+      "I built the React front end with Material-UI: browsing and listing items, requesting and approving loans, and notifications. Firebase handles auth, storage, and real-time updates, and a credit system with ratings gives people a reason to lend and to return.",
+    achievements: [
+      "Built the responsive UI in React and Material-UI for browsing, listing, and managing loans",
+      "Integrated Firebase for authentication, database, and real-time updates",
+      "Implemented the credit system, loan tracking, and rating workflows",
+      "Added location-based search and meetup verification",
+    ],
+    impact:
+      "A working loop of list, borrow, return, and rate that turns a neighborhood into a shared inventory.",
+    learnings:
+      "Real-time data makes an app feel alive but also makes every state transition visible. Designing the loan flow so it could never get stuck taught me more than any single feature.",
+    skills: ["React", "Material-UI", "Firebase", "Real-time Data", "UI/UX Design"],
+    category: ["develop"],
+  },
+  {
+    id: "ev-charging",
+    title: "EV Charging Station Data Analysis",
+    subtitle: "Cleaning and mapping EV infrastructure data",
+    tags: ["research", "data"],
+    date: "2024",
+    description:
+      "Geospatial analysis of large EV charging datasets, cleaning station, charger-level, and network fields and visualizing where infrastructure is and isn't.",
+    story:
+      "EV adoption depends on whether there's a charger where you need one. I wanted to see what the public data actually says about that, and it turned out the data needed as much work as the question.",
+    problem:
+      "Station records came from many sources with inconsistent coordinates, charger levels, and network labels, which made any map or comparison misleading until the data was normalized.",
+    solution:
+      "I cleaned and normalized the dataset in Python, reconciling lat/long, station types, and charger levels, then built geospatial visualizations to explore coverage and gaps.",
+    achievements: [
+      "Cleaned and normalized station, charger-level, and network fields across the dataset",
+      "Reconciled inconsistent geospatial records so locations could be mapped reliably",
+      "Produced visualizations that surface coverage gaps to support infrastructure decisions",
+    ],
+    impact:
+      "A dataset you can trust and maps that show where the next charger should go.",
+    learnings:
+      "Most of data analysis is data cleaning. The visualizations were the easy part once every row meant what it claimed to.",
+    skills: ["Python", "Pandas", "Geospatial Data", "Data Cleaning", "Data Visualization"],
+    category: ["research"],
+  },
 ];

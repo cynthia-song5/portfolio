@@ -84,8 +84,7 @@ export const experience: Experience[] = [
     id: "osu-ta",
     role: "teaching assistant, data structures & algorithms",
     company: "The Ohio State University",
-    period: "jan 2025 – present",
-    current: true,
+    period: "jan 2025 – may 2026",
     bullets: [
       "Supported 140+ students through office hours, personalized feedback, and grading",
     ],
