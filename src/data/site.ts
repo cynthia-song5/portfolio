@@ -13,6 +13,9 @@ export const site = {
   email: "cynthiasong2006@gmail.com",
   github: "https://github.com/cynthia-song5",
   linkedin: "https://linkedin.com/in/cynthia-song-/",
+  x: "https://x.com/cynth1asong",
+  substack: "https://substack.com/@cynth1as",
+  strava: "https://strava.app.link/nZd8tBizr6b",
   lastUpdated: "sep 2026",
   about: [
     "hi! i'm cynthia, a computer science & engineering student in the integrated business & engineering honors program at ohio state. i'm always looking for opportunities to build things to improve people's lives.",
