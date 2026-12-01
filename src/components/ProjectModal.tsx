@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
 import type { Project } from "@/data/projects";
@@ -7,13 +7,6 @@ interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
-
-const Block = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section>
-    <h3 className="mb-3 text-base font-semibold text-foreground">{title}</h3>
-    {children}
-  </section>
-);
 
 const tagClass = "rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground";
 
@@ -83,52 +76,26 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
               <p className="mt-2 text-xs text-muted-foreground">{project.date}</p>
             </header>
 
-            <div className="space-y-8 px-6 py-6 text-sm leading-relaxed text-muted-foreground md:px-8 md:text-base">
-              <Block title="my why">
-                <p>{project.story}</p>
-              </Block>
+            <div className="space-y-5 px-6 py-6 text-sm leading-relaxed text-muted-foreground md:px-8 md:text-base">
+              {project.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-xl bg-muted p-4">
-                  <Block title="the problem">
-                    <p>{project.problem}</p>
-                  </Block>
-                </div>
-                <div className="rounded-xl bg-muted p-4">
-                  <Block title="the solution">
-                    <p>{project.solution}</p>
-                  </Block>
-                </div>
-              </div>
+              <ul className="list-disc space-y-2 pl-5">
+                {project.built.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
 
-              <Block title="what i built">
-                <ol className="space-y-2">
-                  {project.achievements.map((achievement, index) => (
-                    <li key={achievement} className="flex gap-3">
-                      <span className="w-5 shrink-0 text-xs font-semibold text-primary">{index + 1}</span>
-                      <span>{achievement}</span>
-                    </li>
-                  ))}
-                </ol>
-              </Block>
+              {project.result && <p className="text-foreground">{project.result}</p>}
 
-              <Block title="impact & results">
-                <p>{project.impact}</p>
-              </Block>
-
-              <Block title="what i learned">
-                <p>{project.learnings}</p>
-              </Block>
-
-              <Block title="technologies & skills">
-                <ul className="flex flex-wrap gap-1.5">
-                  {project.skills.map((skill) => (
-                    <li key={skill} className="rounded-full border border-border px-2.5 py-0.5 text-xs">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </Block>
+              <ul aria-label="skills" className="flex flex-wrap gap-1.5">
+                {project.skills.map((skill) => (
+                  <li key={skill} className="rounded-full border border-border px-2.5 py-0.5 text-xs">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
 
               {project.links && project.links.length > 0 && (
                 <ul className="flex flex-wrap gap-2">

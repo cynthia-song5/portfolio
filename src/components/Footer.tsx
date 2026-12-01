@@ -14,7 +14,7 @@ const links: { label: string; href: string; brand?: Brand }[] = [
 const Footer = () => (
   <footer className="mt-16 border-t border-border">
     <div className="mx-auto flex max-w-wide flex-col gap-4 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:items-end sm:justify-between">
-      <p>made with love &amp; diet coke</p>
+      <p>made with love &amp; heytea</p>
       <div className="flex flex-col gap-3 sm:items-end">
         <ul aria-label="elsewhere" className="flex items-center gap-1">
           {links.map((link) => (

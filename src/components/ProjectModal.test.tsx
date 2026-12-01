@@ -10,13 +10,9 @@ const project: Project = {
   subtitle: "A subtitle",
   tags: ["develop"],
   date: "2026",
-  description: "desc",
-  story: "the story",
-  problem: "problem body text",
-  solution: "solution body text",
-  achievements: ["did a thing", "did another"],
-  impact: "big impact",
-  learnings: "learned lots",
+  body: ["the story"],
+  built: ["did a thing", "did another"],
+  result: "big impact",
   skills: ["React"],
   category: ["develop"],
   links: [{ label: "repo", url: "https://example.com/repo" }],
@@ -33,11 +29,17 @@ describe("ProjectModal", () => {
     const dialog = screen.getByRole("dialog", { name: "Test Project" });
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(screen.getByRole("button", { name: "close" })).toHaveFocus();
-    for (const text of ["the story", "problem body text", "solution body text", "did a thing", "big impact", "learned lots", "React"]) {
+    for (const text of ["the story", "did a thing", "big impact", "React"]) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }
     expect(screen.getByRole("link", { name: "repo" })).toHaveAttribute("href", "https://example.com/repo");
     expect(document.body.style.overflow).toBe("hidden");
+  });
+
+  it("shows no result line when the project has none", () => {
+    render(<ProjectModal project={{ ...project, result: undefined }} onClose={() => {}} />);
+    expect(screen.getByText("the story")).toBeInTheDocument();
+    expect(screen.queryByText("big impact")).not.toBeInTheDocument();
   });
 
   it("closes on Escape, on backdrop click, and on the close button, but not on inner click", async () => {
