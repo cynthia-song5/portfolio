@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 describe("Footer", () => {
   it("renders the tagline, the social links, and the last-updated line", () => {
     render(<Footer />);
-    expect(screen.getByText(/made with love & diet coke/)).toBeInTheDocument();
+    expect(screen.getByText(/made with love & heytea/)).toBeInTheDocument();
     const list = screen.getByRole("list", { name: "elsewhere" });
     const expected: Record<string, string> = {
       email: `mailto:${site.email}`,
