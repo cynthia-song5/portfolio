@@ -19,7 +19,7 @@ export const projects: Project[] = [
     id: "agentic-styling",
     image: "/projects/agentic-styling.jpg",
     title: "Agentic AI Styling Engine",
-    subtitle: "One prompt in, a shoppable outfit out in seconds",
+    subtitle: "an agent that builds an outfit you can buy from one sentence",
     tags: ["ai/ml", "develop"],
     date: "apr 2026",
     body: [
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     id: "pathotrace",
     image: "/projects/pathotrace.jpg",
     title: "PathoTrace",
-    subtitle: "Real-time pathogen risk scores from a phone camera",
+    subtitle: "an app + biotech strip to detect indoor contamination",
     tags: ["ai/ml", "develop"],
     date: "2025 – present",
     body: [
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     id: "distress-detection",
     image: "/projects/distress-detection.jpg",
     title: "Universal Distress Signal Detection",
-    subtitle: "Emergency alerts from a hand gesture and expression",
+    subtitle: "spots the distress hand signal & facial expressions to send an alert",
     tags: ["ai/ml", "develop"],
     date: "feb 2025",
     body: [
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     id: "business-builders",
     image: "/projects/business-builders.jpg",
     title: "Business Builders Website",
-    subtitle: "Full-stack rebuild for OSU's entrepreneurship club",
+    subtitle: "website for ohio state's entrepreneurship club",
     tags: ["develop", "design"],
     date: "2025 – 2026",
     body: [
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     id: "elevate",
     image: "/projects/elevate.png",
     title: "Elevate",
-    subtitle: "Matching students with extracurricular opportunities",
+    subtitle: "one place to find programs, competitions, and internships",
     tags: ["develop"],
     date: "mar 2025",
     body: [
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     id: "nursing-home-exercise",
     image: "/projects/nursing-home-exercise.png",
     title: "Nursing Home Exercise App",
-    subtitle: "Accessibility-first Android app for elderly patients",
+    subtitle: "an exercise app for nursing home residents",
     tags: ["develop", "mobile"],
     date: "mar 2025",
     body: [
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     id: "loop",
     image: "/projects/loop.png",
     title: "Loop",
-    subtitle: "A lending platform for borrowing from your neighbors",
+    subtitle: "borrow things from people nearby",
     tags: ["develop", "design"],
     date: "nov 2025",
     body: [
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     id: "ev-charging",
     image: "/projects/ev-charging.jpg",
     title: "EV Charging Station Data Analysis",
-    subtitle: "Cleaning and mapping EV infrastructure data",
+    subtitle: "cleaning and mapping ev charger data",
     tags: ["research", "data"],
     date: "mar 2024",
     body: [
@@ -177,7 +177,7 @@ export const projects: Project[] = [
   {
     id: "the-vision",
     title: "The Vision",
-    subtitle: "AI fashion discovery: upload a fit, find the look",
+    subtitle: "post what you wore & find out shoppable items from photos",
     tags: ["ai/ml", "develop"],
     image: "/projects/the-vision.png",
     date: "mar 2026",
