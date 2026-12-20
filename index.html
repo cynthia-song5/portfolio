@@ -7,9 +7,12 @@
     <title>cynthia song</title>
     <script>
       (function () {
+        // Dark by default; light only if the visitor picked it with the toggle.
+        var theme = null;
         try {
-          if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+          theme = localStorage.getItem("theme");
         } catch (e) {}
+        if (theme !== "light") document.documentElement.classList.add("dark");
       })();
     </script>
     <meta
