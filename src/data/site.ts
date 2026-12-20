@@ -1,7 +1,7 @@
 export const site = {
   name: "cynthia song",
   chineseName: "宋亿鑫",
-  tagline: "stringer of thoughts, creator across mediums",
+  tagline: "stringer of ideas, creator across mediums",
   email: "cynthiasong2006@gmail.com",
   github: "https://github.com/cynthia-song5",
   linkedin: "https://linkedin.com/in/cynthia-song-/",
@@ -13,7 +13,7 @@ export const site = {
   lastUpdated: "dec 2026",
   // Rotates on the "currently:" line.
   currently: [
-    "interning at CodeRabbit",
+    "interning at coderabbit",
     "junior @ ohio state",
     "long-distance running",
     "trying new cafes",

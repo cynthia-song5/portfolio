@@ -57,4 +57,20 @@ describe("Experience", () => {
     expect(document.getElementById("experience")).not.toBeNull();
     expect(screen.getByRole("list", { name: "experience" }).children).toHaveLength(experience.length);
   });
+
+  it("marks a current role with a star and leaves others unmarked", () => {
+    const { rerender } = render(
+      <ul>
+        <ExperienceRow entry={{ ...withBullets, current: true }} />
+      </ul>,
+    );
+    expect(screen.getByRole("img", { name: "current" })).toBeInTheDocument();
+
+    rerender(
+      <ul>
+        <ExperienceRow entry={withBullets} />
+      </ul>,
+    );
+    expect(screen.queryByRole("img", { name: "current" })).not.toBeInTheDocument();
+  });
 });

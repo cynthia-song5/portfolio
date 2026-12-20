@@ -11,7 +11,7 @@ describe("Intro", () => {
 
   it("renders the name, tagline, and text links", () => {
     render(<Intro />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`${site.name} ${site.chineseName}`);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`${site.name}, ${site.chineseName}`);
     expect(screen.getByText(site.tagline)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "email" })).toHaveAttribute("href", `mailto:${site.email}`);
     expect(screen.getByRole("link", { name: "github" })).toHaveAttribute("href", site.github);

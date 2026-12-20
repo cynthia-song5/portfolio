@@ -4,6 +4,7 @@ export interface Experience {
   company: string;
   period: string;
   note?: string; // e.g. "incoming"
+  current?: boolean; // shows a small star beside the role
   bullets: string[];
 }
 
@@ -11,17 +12,25 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     id: "coderabbit",
+    current: true,
     role: "software engineer intern",
     company: "CodeRabbit",
-    period: "winter 2027",
-    note: "incoming",
+    period: "jan – may 2027",
+    bullets: [],
+  },
+  {
+    id: "clay",
+    current: true,
+    role: "campus ambassador",
+    company: "Clay",
+    period: "jan 2027 – now",
     bullets: [],
   },
   {
     id: "aws",
     role: "software engineer intern",
     company: "Amazon Web Services",
-    period: "fall 2026",
+    period: "aug – dec 2026",
     bullets: [
       "Engineered natural-language-to-procedure generation for data centers using AWS Bedrock, MCP tools, and LLM grounding",
       "Raised publish pass rate from 0% to 99% with iterative CFL repair, multi-turn state, and human-in-the-loop review",
@@ -41,6 +50,7 @@ export const experience: Experience[] = [
   },
   {
     id: "pathotrace",
+    current: true,
     role: "founding engineer",
     company: "PathoTrace",
     period: "oct 2025 – now",

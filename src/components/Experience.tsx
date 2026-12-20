@@ -7,6 +7,25 @@ interface ExperienceRowProps {
   entry: Entry;
 }
 
+// A five-point star drawn in one wobbly stroke, like a margin doodle.
+const SketchStar = () => (
+  <svg
+    role="img"
+    aria-label="current"
+    viewBox="0 0 16 16"
+    fill="none"
+    className="ml-1.5 inline-block h-[13px] w-[13px] -translate-y-px align-middle text-foreground"
+  >
+    <path
+      d="M3.3 14.3 Q5.9 7.6 8.2 1.7 Q10.2 8.2 12.7 14.5 Q6.8 10.6 1.4 6.4 Q8.2 6.4 14.7 5.9 Q8.8 9.8 3 14.6"
+      stroke="currentColor"
+      strokeWidth="1.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 const rowClass = "flex flex-wrap justify-between gap-x-4 py-0.5 text-left";
 
 export const ExperienceRow = ({ entry }: ExperienceRowProps) => {
@@ -19,6 +38,7 @@ export const ExperienceRow = ({ entry }: ExperienceRowProps) => {
       {entry.company}
       <span className="text-muted-foreground">, {entry.role}</span>
       {entry.note && <span className="text-muted-foreground"> ({entry.note})</span>}
+      {entry.current && <SketchStar />}
     </span>
   );
   const period = <span className="whitespace-nowrap pl-[22px] text-sm leading-[1.65rem] text-muted-foreground">{entry.period}</span>;

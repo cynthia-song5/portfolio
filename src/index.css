@@ -97,3 +97,99 @@
     @apply inline-flex items-center rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
 }
+
+/* Thread intro: the thread draws (0.1s to 0.9s), the screen splits (0.95s),
+   the page fades up (1.15s), then the tagline squiggle draws (1.35s). */
+.thread-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  visibility: hidden;
+  color: hsl(var(--foreground));
+  animation: thread-hide 0s linear 1.6s both;
+}
+.thread-intro-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: hsl(var(--background));
+}
+.thread-intro-top {
+  top: 0;
+  transform: translateY(-100%);
+  animation: thread-split-top 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.95s both;
+}
+.thread-intro-bottom {
+  bottom: 0;
+  transform: translateY(100%);
+  animation: thread-split-bottom 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.95s both;
+}
+.thread-intro svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: thread-fade 0.35s ease-in 0.95s both;
+}
+.thread-ink {
+  animation: thread-draw 0.8s cubic-bezier(0.4, 0, 0.3, 1) 0.1s both;
+}
+.page-in {
+  animation: page-in 0.5s ease-out 1.15s both;
+}
+.tagline-thread {
+  animation: thread-draw 0.7s ease-out 1.35s both;
+}
+@keyframes thread-hide {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes thread-split-top {
+  from {
+    transform: translateY(0);
+  }
+}
+@keyframes thread-split-bottom {
+  from {
+    transform: translateY(0);
+  }
+}
+@keyframes thread-fade {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes thread-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread-intro,
+  .thread-intro *,
+  .page-in,
+  .tagline-thread {
+    animation: none !important;
+  }
+}

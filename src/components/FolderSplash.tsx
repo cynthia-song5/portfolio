@@ -3,6 +3,8 @@ import folderIcon from "@/assets/folder-icon.png";
 
 export const FOLDER_OPEN_MS = 800;
 
+// The old "click me" opening screen. Not used right now (ThreadIntro replaced
+// it); kept so it can be brought back by rendering it in App.
 interface FolderSplashProps {
   onOpen: () => void;
 }
