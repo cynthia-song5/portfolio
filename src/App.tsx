@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import FolderSplash from "@/components/FolderSplash";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
+import ThemeToggle from "@/components/ThemeToggle";
+import Intro from "@/components/Intro";
 import Experience from "@/components/Experience";
 import Work from "@/components/Work";
+import Footer from "@/components/Footer";
 
 const App = () => {
   const [opened, setOpened] = useState(false);
@@ -15,15 +14,16 @@ const App = () => {
     <MotionConfig reducedMotion="user">
       {!opened && <FolderSplash onOpen={() => setOpened(true)} />}
       {opened && (
-        <div id="top" className="animate-fade-in">
-          <Nav />
-          <main className="pt-16">
-            <Hero />
-            <About />
+        <div className="animate-fade-in px-6 pb-20 pt-24">
+          <div className="absolute right-4 top-4">
+            <ThemeToggle />
+          </div>
+          <main className="mx-auto flex max-w-content flex-col gap-14">
+            <Intro />
             <Experience />
             <Work />
+            <Footer />
           </main>
-          <Footer />
         </div>
       )}
     </MotionConfig>

@@ -7,14 +7,80 @@ export interface Project {
   body: string[];
   built: string[];
   result?: string;
+  award?: string; // short line shown under the card
   skills: string[];
   category: string[];
   image?: string;
-  imageFit?: "cover" | "contain"; // contain = logo/icon on a tinted tile
   links?: { label: string; url: string }[];
 }
 
+// Display order.
 export const projects: Project[] = [
+  {
+    id: "pathotrace",
+    image: "/projects/pathotrace.jpg",
+    title: "PathoTrace",
+    subtitle: "an app + biotech strip to detect indoor contamination",
+    award: "best of student startups 2x + president's buckeye accelerator, $80k raised",
+    tags: ["ai/ml", "develop"],
+    date: "2025 – present",
+    body: [
+      "pathotrace started when we noticed classmates on campus started getting sick because of mold growing in dorm rooms. the problem is large though–almost everyone we’ve talked to knows someone impacted by mold or other invisible contaminants.",
+    ],
+    built: [
+      "react native app with a fastapi backend. a score comes back in under 2 seconds",
+      "opencv pipeline that corrects white balance and contrast before scoring, because lighting varies a lot between phones and rooms",
+      "200+ user interviews, which decided most of what we built",
+    ],
+    result:
+      "1st out of 100+ teams at best of student startups x2, ⅙ of ventures chosen for the president's buckeye accelerator, & $80K in funding",
+    skills: ["React Native", "TypeScript", "FastAPI", "Python", "OpenCV", "Computer Vision", "Product"],
+    category: ["ai", "develop", "leadership"],
+    links: [{ label: "pathotrace.org", url: "https://pathotrace.org" }],
+  },
+  {
+    id: "distress-detection",
+    image: "/projects/distress-detection.jpg",
+    title: "Universal Distress Signal Detection",
+    subtitle: "spots the distress hand signal & facial expressions to send an alert",
+    award: "1st place @ hackai 2025",
+    tags: ["ai/ml", "develop"],
+    date: "feb 2025",
+    body: [
+      "the universal distress hand signal is a way people can silently ask for help. in cases like domestic violence, this could be greatly impactful if other people are able to recognize it. so, i built a system that watches for facial expressions in combo with this signal to call 911 upon detection",
+    ],
+    built: [
+      "yolov8 detects the gesture in real time",
+      "facial expression recognition is a second check, to cut false positives",
+      "twilio sends the alert in under 3 seconds",
+    ],
+    result:
+      "92% accuracy in real time & 1st place at hackai 2025",
+    skills: ["Python", "YOLOv8", "PyTorch", "Computer Vision", "Twilio API"],
+    category: ["ai", "develop"],
+    links: [{ label: "github", url: "https://github.com/samiyasalman/HackAI2025" }],
+  },
+  {
+    id: "elevate",
+    image: "/projects/elevate.png",
+    title: "Elevate",
+    subtitle: "one place to find programs, competitions, and internships",
+    award: "best overall @ ibe pitch competition + $1,000 scholarship",
+    tags: ["develop"],
+    date: "mar 2025",
+    body: [
+      "growing up in the midwest with parents who knew nothing about education in america, i spent hours every week looking for research programs, competitions, and internships across dozens of websites. elevate alleviates this tedious search by putting them in one place for students and parents.",
+    ],
+    built: [
+      "typescript, node.js, and postgres, built from my figma wireframes",
+      "google oauth sign-in, and rest apis for role-based access and search",
+    ],
+    result:
+      "best overall at the first year ibe pitch competition & $5,000 in scholarships ($1,000 per person) from an investor panel",
+    skills: ["TypeScript", "Node.js", "PostgreSQL", "Google OAuth", "REST APIs", "Figma"],
+    category: ["develop"],
+    links: [{ label: "github", url: "https://github.com/DanielChaeS/ELEVATE_WEBSITE" }],
+  },
   {
     id: "agentic-styling",
     image: "/projects/agentic-styling.jpg",
@@ -35,48 +101,6 @@ export const projects: Project[] = [
     skills: ["Python", "LangGraph", "GPT-4o", "FastAPI", "Next.js", "Supabase", "asyncio", "Langfuse"],
     category: ["ai", "develop"],
     links: [{ label: "github", url: "https://github.com/cynthia-song5/phia-hack" }],
-  },
-  {
-    id: "pathotrace",
-    image: "/projects/pathotrace.jpg",
-    title: "PathoTrace",
-    subtitle: "an app + biotech strip to detect indoor contamination",
-    tags: ["ai/ml", "develop"],
-    date: "2025 – present",
-    body: [
-      "pathotrace started when we noticed classmates on campus started getting sick because of mold growing in dorm rooms. the problem is large though–almost everyone we’ve talked to knows someone impacted by mold or other invisible contaminants.",
-    ],
-    built: [
-      "react native app with a fastapi backend. a score comes back in under 2 seconds",
-      "opencv pipeline that corrects white balance and contrast before scoring, because lighting varies a lot between phones and rooms",
-      "200+ user interviews, which decided most of what we built",
-    ],
-    result:
-      "1st out of 100+ teams at best of student startups x2, ⅙ of ventures chosen for the president's buckeye accelerator, & $80K in funding",
-    skills: ["React Native", "TypeScript", "FastAPI", "Python", "OpenCV", "Computer Vision", "Product"],
-    category: ["ai", "develop", "leadership"],
-    links: [{ label: "pathotrace.com", url: "https://pathotrace.com" }],
-  },
-  {
-    id: "distress-detection",
-    image: "/projects/distress-detection.jpg",
-    title: "Universal Distress Signal Detection",
-    subtitle: "spots the distress hand signal & facial expressions to send an alert",
-    tags: ["ai/ml", "develop"],
-    date: "feb 2025",
-    body: [
-      "the universal distress hand signal is a way people can silently ask for help. in cases like domestic violence, this could be greatly impactful if other people are able to recognize it. so, i built a system that watches for facial expressions in combo with this signal to call 911 upon detection",
-    ],
-    built: [
-      "yolov8 detects the gesture in real time",
-      "facial expression recognition is a second check, to cut false positives",
-      "twilio sends the alert in under 3 seconds",
-    ],
-    result:
-      "92% accuracy in real time & 1st place at hackai 2025",
-    skills: ["Python", "YOLOv8", "PyTorch", "Computer Vision", "Twilio API"],
-    category: ["ai", "develop"],
-    links: [{ label: "github", url: "https://github.com/samiyasalman/HackAI2025" }],
   },
   {
     id: "business-builders",
@@ -100,24 +124,23 @@ export const projects: Project[] = [
     links: [{ label: "joinbuilders.org", url: "https://www.joinbuilders.org/" }],
   },
   {
-    id: "elevate",
-    image: "/projects/elevate.png",
-    title: "Elevate",
-    subtitle: "one place to find programs, competitions, and internships",
-    tags: ["develop"],
-    date: "mar 2025",
+    id: "loop",
+    image: "/projects/loop.png",
+    title: "Loop",
+    subtitle: "borrow things from people nearby",
+    tags: ["develop", "design"],
+    date: "nov 2025",
     body: [
-      "growing up in the midwest with parents who knew nothing about education in america, i spent hours every week looking for research programs, competitions, and internships across dozens of websites. elevate alleviates this tedious search by putting them in one place for students and parents.",
+      "we’ve all asked our friends to borrow a shirt or a graphing calculator. it’s more convenient and cheaper than buying everything new, so we decided to extend this idea by building a platform to let neighbors lend things to each other.",
     ],
     built: [
-      "typescript, node.js, and postgres, built from my figma wireframes",
-      "google oauth sign-in, and rest apis for role-based access and search",
+      "react and material-ui front end for browsing, listing, and requesting and approving loans",
+      "firebase for auth, storage, and real-time updates",
+      "credits and ratings, so people have a reason to lend and to return things on time",
+      "location-based search and meetup verification",
     ],
-    result:
-      "best overall at the first year ibe pitch competition & a $5,000 scholarship from an investor panel",
-    skills: ["TypeScript", "Node.js", "PostgreSQL", "Google OAuth", "REST APIs", "Figma"],
+    skills: ["React", "Material-UI", "Firebase", "Real-time Data", "UI/UX Design"],
     category: ["develop"],
-    links: [{ label: "github", url: "https://github.com/DanielChaeS/ELEVATE_WEBSITE" }],
   },
   {
     id: "nursing-home-exercise",
@@ -139,42 +162,6 @@ export const projects: Project[] = [
     links: [{ label: "github", url: "https://github.com/cynthia-song5/me50" }],
   },
   {
-    id: "loop",
-    image: "/projects/loop.png",
-    title: "Loop",
-    subtitle: "borrow things from people nearby",
-    tags: ["develop", "design"],
-    date: "nov 2025",
-    body: [
-      "we’ve all asked our friends to borrow a shirt or a graphing calculator. it’s more convenient and cheaper than buying everything new, so we decided to extend this idea by building a platform to let neighbors lend things to each other.",
-    ],
-    built: [
-      "react and material-ui front end for browsing, listing, and requesting and approving loans",
-      "firebase for auth, storage, and real-time updates",
-      "credits and ratings, so people have a reason to lend and to return things on time",
-      "location-based search and meetup verification",
-    ],
-    skills: ["React", "Material-UI", "Firebase", "Real-time Data", "UI/UX Design"],
-    category: ["develop"],
-  },
-  {
-    id: "ev-charging",
-    image: "/projects/ev-charging.jpg",
-    title: "EV Charging Station Data Analysis",
-    subtitle: "cleaning and mapping ev charger data",
-    tags: ["research", "data"],
-    date: "mar 2024",
-    body: [
-      "i wanted to explore what public data says about ev chargers. this was my first hackathon/time working with data analysis and station records came from many sources with inconsistent coordinates, charger levels, and network labels.",
-    ],
-    built: [
-      "cleaned and normalized the dataset in python with pandas",
-      "mapped coverage and gaps",
-    ],
-    skills: ["Python", "Pandas", "Geospatial Data", "Data Cleaning", "Data Visualization"],
-    category: ["research"],
-  },
-  {
     id: "the-vision",
     title: "The Vision",
     subtitle: "post what you wore & find out shoppable items from photos",
@@ -192,5 +179,22 @@ export const projects: Project[] = [
     skills: ["Next.js", "TypeScript", "GPT-4o", "Vercel AI SDK", "Zod", "Three.js", "Tailwind"],
     category: ["ai", "develop"],
     links: [{ label: "github", url: "https://github.com/cynthia-song5/the_vision" }],
+  },
+  {
+    id: "ev-charging",
+    image: "/projects/ev-charging.jpg",
+    title: "EV Charging Station Data Analysis",
+    subtitle: "cleaning and mapping ev charger data",
+    tags: ["research", "data"],
+    date: "mar 2024",
+    body: [
+      "i wanted to explore what public data says about ev chargers. this was my first hackathon/time working with data analysis and station records came from many sources with inconsistent coordinates, charger levels, and network labels.",
+    ],
+    built: [
+      "cleaned and normalized the dataset in python with pandas",
+      "mapped coverage and gaps",
+    ],
+    skills: ["Python", "Pandas", "Geospatial Data", "Data Cleaning", "Data Visualization"],
+    category: ["research"],
   },
 ];

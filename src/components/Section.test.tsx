@@ -3,24 +3,14 @@ import { render, screen } from "@testing-library/react";
 import Section from "./Section";
 
 describe("Section", () => {
-  it("renders the id, label, and children", () => {
+  it("renders the id, label, hint, and children", () => {
     render(
-      <Section id="about" label="about">
+      <Section id="experience" label="experience" hint="click to expand">
         <p>body text</p>
       </Section>,
     );
-    const section = document.getElementById("about");
-    expect(section).not.toBeNull();
-    expect(screen.getByText("about")).toHaveClass("section-label");
+    expect(document.getElementById("experience")).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("experience(click to expand)");
     expect(screen.getByText("body text")).toBeInTheDocument();
-  });
-
-  it("uses the wide column when asked", () => {
-    render(
-      <Section id="work" label="work" wide>
-        <p>x</p>
-      </Section>,
-    );
-    expect(document.getElementById("work")).toHaveClass("max-w-wide");
   });
 });

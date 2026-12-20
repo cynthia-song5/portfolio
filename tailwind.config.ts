@@ -29,7 +29,6 @@ export default {
       },
       maxWidth: {
         content: "760px",
-        wide: "880px",
       },
       boxShadow: {
         soft: "var(--shadow-sm)",

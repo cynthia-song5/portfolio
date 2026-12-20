@@ -3,7 +3,6 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Work from "./Work";
 import { projects } from "@/data/projects";
-import { availableCategories, filterProjects, CATEGORY_LABELS } from "@/lib/filter";
 
 const cards = () => screen.getAllByRole("button", { name: /view details$/ });
 
@@ -14,22 +13,11 @@ describe("Work", () => {
     expect(cards()).toHaveLength(projects.length);
   });
 
-  it("shows 'all' plus one pill per category in use, and no empty ones", () => {
+  it("shows an award line only on projects that have one", () => {
     render(<Work />);
-    const group = screen.getByRole("group", { name: "filter projects" });
-    const labels = Array.from(group.querySelectorAll("button")).map((b) => b.textContent);
-    expect(labels).toEqual(["all", ...availableCategories(projects).map((c) => CATEGORY_LABELS[c])]);
-    expect(screen.getByRole("button", { name: "all" })).toHaveAttribute("aria-pressed", "true");
-  });
-
-  it("narrows the grid when a category pill is pressed", async () => {
-    const user = userEvent.setup();
-    render(<Work />);
-    const [first] = availableCategories(projects);
-    await user.click(screen.getByRole("button", { name: CATEGORY_LABELS[first] }));
-    expect(cards()).toHaveLength(filterProjects(projects, first).length);
-    expect(screen.getByRole("button", { name: CATEGORY_LABELS[first] })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "all" })).toHaveAttribute("aria-pressed", "false");
+    for (const project of projects.filter((p) => p.award)) {
+      expect(screen.getByText(project.award!)).toBeInTheDocument();
+    }
   });
 
   it("opens the modal from a card and returns focus to that card on close", async () => {

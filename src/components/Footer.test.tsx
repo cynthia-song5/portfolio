@@ -15,6 +15,7 @@ describe("Footer", () => {
       x: site.x,
       substack: site.substack,
       strava: site.strava,
+      spotify: site.spotify,
     };
     for (const [label, href] of Object.entries(expected)) {
       expect(within(list).getByRole("link", { name: label })).toHaveAttribute("href", href);

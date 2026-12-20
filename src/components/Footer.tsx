@@ -9,11 +9,12 @@ const links: { label: string; href: string; brand?: Brand }[] = [
   { label: "x", href: site.x, brand: "x" },
   { label: "substack", href: site.substack, brand: "substack" },
   { label: "strava", href: site.strava, brand: "strava" },
+  { label: "spotify", href: site.spotify, brand: "spotify" },
 ];
 
 const Footer = () => (
-  <footer className="mt-16 border-t border-border">
-    <div className="mx-auto flex max-w-wide flex-col gap-4 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:items-end sm:justify-between">
+  <footer className="border-t border-border">
+    <div className="flex flex-col gap-4 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-end sm:justify-between">
       <p>made with love &amp; heytea</p>
       <div className="flex flex-col gap-3 sm:items-end">
         <ul aria-label="elsewhere" className="flex items-center gap-1">

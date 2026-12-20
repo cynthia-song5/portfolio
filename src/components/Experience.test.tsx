@@ -8,8 +8,7 @@ const withBullets: Entry = {
   id: "acme",
   role: "engineer",
   company: "Acme",
-  period: "jan 2026 – present",
-  current: true,
+  period: "jan 2026 – now",
   bullets: ["shipped the widget", "fixed the gadget"],
 };
 
@@ -18,6 +17,7 @@ const withoutBullets: Entry = {
   role: "intern",
   company: "Quiet Co",
   period: "2025",
+  note: "incoming",
   bullets: [],
 };
 
@@ -39,15 +39,6 @@ describe("ExperienceRow", () => {
     expect(screen.getByText("fixed the gadget")).toBeInTheDocument();
   });
 
-  it("shows a current badge when the entry is current", () => {
-    render(
-      <ul>
-        <ExperienceRow entry={withBullets} />
-      </ul>,
-    );
-    expect(screen.getByText("current")).toBeInTheDocument();
-  });
-
   it("renders a static row when there are no bullets", () => {
     render(
       <ul>
@@ -55,8 +46,7 @@ describe("ExperienceRow", () => {
       </ul>,
     );
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
-    expect(screen.getByText("intern")).toBeInTheDocument();
-    expect(screen.getByText("Quiet Co")).toBeInTheDocument();
+    expect(screen.getByRole("listitem")).toHaveTextContent("Quiet Co, intern (incoming)2025");
   });
 });
 
@@ -65,8 +55,6 @@ describe("Experience", () => {
     const { experience } = await import("@/data/experience");
     render(<Experience />);
     expect(document.getElementById("experience")).not.toBeNull();
-    expect(screen.getAllByRole("listitem").filter((li) => li.classList.contains("border-t"))).toHaveLength(
-      experience.length,
-    );
+    expect(screen.getByRole("list", { name: "experience" }).children).toHaveLength(experience.length);
   });
 });

@@ -7,71 +7,61 @@ interface ExperienceRowProps {
   entry: Entry;
 }
 
+const rowClass = "flex flex-wrap justify-between gap-x-4 py-0.5 text-left";
+
 export const ExperienceRow = ({ entry }: ExperienceRowProps) => {
   const [open, setOpen] = useState(false);
   const expandable = entry.bullets.length > 0;
   const panelId = `${entry.id}-details`;
 
-  const header = (
-    <div className="grid grid-cols-[1fr_auto] items-center gap-4 text-left">
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-foreground">{entry.role}</span>
-          {entry.current && (
-            <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-accent-foreground">
-              current
-            </span>
-          )}
-        </div>
-        <div className="mt-0.5 text-sm text-muted-foreground">{entry.company}</div>
-      </div>
-      <div className="flex items-center gap-3 text-sm text-muted-foreground">
-        <span className="whitespace-nowrap">{entry.period}</span>
-        {expandable && (
-          <span
-            aria-hidden="true"
-            className={`inline-block transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-          >
-            ↓
-          </span>
-        )}
-      </div>
-    </div>
+  const title = (
+    <span>
+      {entry.company}
+      <span className="text-muted-foreground">, {entry.role}</span>
+      {entry.note && <span className="text-muted-foreground"> ({entry.note})</span>}
+    </span>
   );
+  const period = <span className="whitespace-nowrap pl-[22px] text-sm leading-[1.65rem] text-muted-foreground">{entry.period}</span>;
 
   return (
-    <li className="border-t border-border py-5">
+    <li>
       {expandable ? (
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="w-full rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+          className={`${rowClass} w-full rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
         >
-          {header}
+          <span className="flex gap-2.5">
+            <span
+              aria-hidden="true"
+              className={`inline-block w-3 text-center text-muted-foreground transition-transform duration-150 ${open ? "rotate-45" : ""}`}
+            >
+              +
+            </span>
+            {title}
+          </span>
+          {period}
         </button>
       ) : (
-        header
+        <div className={rowClass}>
+          <span className="pl-[22px]">{title}</span>
+          {period}
+        </div>
       )}
       <AnimatePresence initial={false}>
         {expandable && open && (
           <motion.ul
             id={panelId}
-            className="overflow-hidden"
+            className="ml-[22px] list-disc overflow-hidden pl-[18px] text-sm leading-relaxed text-muted-foreground"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
           >
             {entry.bullets.map((bullet) => (
-              <li
-                key={bullet}
-                className="relative mt-2 pl-5 text-sm leading-relaxed text-muted-foreground first:mt-3"
-              >
-                <span aria-hidden="true" className="absolute left-0">
-                  ↳
-                </span>
+              <li key={bullet} className="mt-1 first:mt-1.5 last:mb-2.5">
                 {bullet}
               </li>
             ))}
@@ -83,8 +73,8 @@ export const ExperienceRow = ({ entry }: ExperienceRowProps) => {
 };
 
 const Experience = () => (
-  <Section id="experience" label="experience">
-    <ul className="border-b border-border">
+  <Section id="experience" label="experience" hint="click to expand">
+    <ul aria-label="experience" className="flex flex-col gap-2">
       {experience.map((entry) => (
         <ExperienceRow key={entry.id} entry={entry} />
       ))}

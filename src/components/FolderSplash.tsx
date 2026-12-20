@@ -30,7 +30,7 @@ const FolderSplash = ({ onOpen }: FolderSplashProps) => {
           opening ? "animate-folder-open" : "hover:scale-110"
         }`}
       >
-        <img src={folderIcon} alt="" draggable={false} className="h-auto w-48 md:w-56 lg:w-64" />
+        <img src={folderIcon} alt="" draggable={false} className="h-auto w-48 grayscale md:w-56 lg:w-64" />
       </button>
       <p aria-hidden="true" className="mt-6 animate-pulse text-lg font-medium text-muted-foreground">
         click me

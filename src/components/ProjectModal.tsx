@@ -8,7 +8,7 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-const tagClass = "rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground";
+const tagClass = "rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground";
 
 const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
